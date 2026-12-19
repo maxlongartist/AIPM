@@ -59,12 +59,22 @@ def run_migrations_offline() -> None:
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
     engine = get_engine()
+
+    def process_revision_directives(context, revision, directives):
+        # Do not leave an empty revision behind when autogenerate finds no drift.
+        if directives:
+            ops = directives[0].upgrade_ops
+            down = directives[0].downgrade_ops
+            if ops is not None and down is not None and ops.is_empty() and down.is_empty():
+                directives[:] = []
+
     with engine.connect() as connection:
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
             include_object=include_object,
             compare_type=True,
+            process_revision_directives=process_revision_directives,
         )
 
         with context.begin_transaction():

@@ -1,17 +1,18 @@
-from setuptools import setup, find_packages
+from pathlib import Path
 
-with open("README.md", "r", encoding="utf-8") as fh:
-    long_description = fh.read()
+from setuptools import find_packages, setup
+
+readme = Path(__file__).resolve().parent.parent / "README.md"
+long_description = readme.read_text(encoding="utf-8")
 
 setup(
     name="ai-product-manager",
     version="0.1.0",
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="maxlongartist",
     description="An autonomous AI system that performs product management tasks",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/ai-product-manager",
+    url="https://github.com/maxlongartist/AIPM",
     packages=find_packages(),
     include_package_data=True,
     package_data={

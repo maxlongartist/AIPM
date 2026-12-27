@@ -52,12 +52,13 @@ class AIProductManager:
     def _update_roadmap(self) -> None:
         """Update the product roadmap based on current features and priorities."""
         # This is a simplified version - in a real implementation, this would be more sophisticated
+        in_progress = [f for f in self.features.values() if f.status == "in_progress"]
         planned = [f for f in self.features.values() if f.status == "planned"]
-        backlog_or_planned = [f for f in self.features.values() if f.status in ["backlog", "planned"]]
+        backlog = [f for f in self.features.values() if f.status == "backlog"]
         self.roadmap = {
-            "now": [f for f in self.features.values() if f.status == "in_progress"],
+            "now": in_progress,
             "next": planned[:3],
-            "later": backlog_or_planned[3:]
+            "later": backlog + planned[3:]
         }
     
     def generate_status_report(self) -> str:

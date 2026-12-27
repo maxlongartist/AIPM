@@ -71,6 +71,23 @@ def test_prioritize_features():
             ratio_j = prioritized[i + 1].value_score / (prioritized[i + 1].effort_estimate or 1)
             assert ratio_i >= ratio_j
 
+def test_roadmap_splits_planned_and_backlog_without_dropping_items():
+    """Every backlog and planned feature appears once in the roadmap."""
+    product = Product("test-001", "Test Product", "A test product", "Testers")
+    pm = AIProductManager(product)
+    backlog = Feature("b1", "Backlog item", "Description", status="backlog")
+    planned = [
+        Feature(f"p{i}", f"Planned {i}", "Description", status="planned")
+        for i in range(1, 5)
+    ]
+    for feature in [backlog, *planned]:
+        pm.add_feature(feature)
+
+    assert pm.roadmap["now"] == []
+    assert pm.roadmap["next"] == planned[:3]
+    assert pm.roadmap["later"] == [backlog, planned[3]]
+
+
 def test_generate_status_report():
     """Test generating a status report."""
     product = Product("test-001", "Test Product", "A test product", "Testers")
